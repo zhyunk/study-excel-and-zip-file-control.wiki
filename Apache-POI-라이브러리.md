@@ -37,6 +37,6 @@
 > commit: [`0e0f7d`](https://github.com/zhyunk/study-excel-and-zip-file-control/commit/0e0f7d998fe310e54847770e12c211c724c09511)
 
 향상된 for문을 이용하면 CellIterator()를 이용하게 되는데 그렇게 되면 빈 셀을 생략하고 존재하는 값만 출력한다.  
-빈 셀을 포함시키려면 CellIterator()를 사용하지 않도록 해당 row의 첫 cell 번호와 마지막 cell 번호를 이용해서 for문을 돌린 다음, `row.getCell(셀번호, Row.MissingCellPolicy.RETURN_BLANK_AS_NULL);` 형태의 코드를 사용하여 빈 셀에 대한 명령을 추가해주어야 한다.  
+빈 셀을 포함시키려면 CellIterator()를 사용하지 않도록 해당 row의 첫 cell 번호와 마지막 cell 번호를 이용해서 for문을 돌린 다음, `row.getCell(셀위치, Row.MissingCellPolicy.RETURN_BLANK_AS_NULL);` 형태의 코드를 사용하여 빈 셀에 대한 명령을 추가해주어야 한다.  
 
 <br>
