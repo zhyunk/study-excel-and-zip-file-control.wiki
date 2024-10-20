@@ -1,8 +1,10 @@
 > https://poi.apache.org/components/index.html
 
-- HSSF: xls, .ppt, .doc, .. 
+- HSSF
+	- xls, .ppt, .doc, .. 
 	- 바이너리 형식
-- XSSF: xlsx, .pptx, .docx, ...
+- XSSF
+	- xlsx, .pptx, .docx, ...
 	- XML 기반 형식
 
 <br>
