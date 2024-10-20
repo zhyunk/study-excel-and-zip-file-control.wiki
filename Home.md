@@ -1,4 +1,3 @@
-Welcome to the study-excel-and-zip-file-control wiki!
 
 > [!NOTE]
 > 자바로 엑셀 제어, 압축 파일 제어를 연구
