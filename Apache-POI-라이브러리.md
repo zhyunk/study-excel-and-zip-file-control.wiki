@@ -54,3 +54,28 @@ for (int i = firstCellNum; i < lastCellNum; i++) {
 }
 ```
 <br>
+
+## 암호 걸린 엑셀 읽기
+> commit: [`84ed4c`](https://github.com/zhyunk/study-excel-and-zip-file-control/commit/84ed4c99d0caa9b4114f780cf34655df5c3bf5a3), [`7c7023`](https://github.com/zhyunk/study-excel-and-zip-file-control/commit/7c702388ff9ffe703cbbaa6090cd82ed7b36b467)
+
+`Workbook workbook = WorkbookFactory.create(fis, password)` 한 줄로 비밀번호가 걸려있는 xls 파일과 xlsx 파일을 읽을 수 있다.  
+
+```java
+public void printAllSecret(String filename, String password) {
+    printFilename(filename);
+
+    try (FileInputStream fis = new FileInputStream(FILE_DIR_PATH.formatted(filename));
+         Workbook workbook = WorkbookFactory.create(fis, password)) {
+
+            readWorkbook(workbook);
+
+    } catch (IOException e) {
+        throw new RuntimeException(e);
+    }
+}
+```
+- 필요하다면 다음 형태로도 사용 가능  
+  ```java
+  HSSFWorkbook workbook = (HSSFWorkbook) WorkbookFactory.create(fis, password);
+  XSSFWorkbook workbook = (XSSFWorkbook) WorkbookFactory.create(fis, password);
+  ```
