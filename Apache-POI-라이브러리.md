@@ -79,3 +79,8 @@ public void printAllSecret(String filename, String password) {
   HSSFWorkbook workbook = (HSSFWorkbook) WorkbookFactory.create(fis, password);
   XSSFWorkbook workbook = (XSSFWorkbook) WorkbookFactory.create(fis, password);
   ```
+
+<br>
+
+## 엑셀 파일 만들기
+https://poi.apache.org/components/spreadsheet/quick-guide.html#CellTypes
