@@ -93,10 +93,14 @@ public void create(String filename, boolean isXlsx) {
 		// ..
 
 		// 엑셀 작성
-		Row row = sheet.createRow(0);
-		row.createCell(0).setCellValue("데이터 1");
-		row.createCell(1).setCellValue("데이터 2");
-		row.createCell(2).setCellValue("데이터 3");
+		Row row1 = sheet.createRow(0);
+		row1.createCell(0).setCellValue("데이터 1");
+		row1.createCell(1).setCellValue("데이터 2");
+		row1.createCell(2).setCellValue("데이터 3");
+		Row row2 = sheet.createRow(1);
+		row2.createCell(0).setCellValue("데이터 4");
+		row2.createCell(1).setCellValue("데이터 5");
+		row2.createCell(2).setCellValue("데이터 6");
 
 		// 파일 생성
 		try  (OutputStream fileOut = new FileOutputStream(filename)) {
