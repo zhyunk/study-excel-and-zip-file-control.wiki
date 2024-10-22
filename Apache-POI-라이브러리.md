@@ -99,7 +99,7 @@ public void create(String filename, boolean isXlsx) {
 		row.createCell(2).setCellValue("데이터 3");
 
 		// 파일 생성
-		try  (OutputStream fileOut = new FileOutputStream(newFilename)) {
+		try  (OutputStream fileOut = new FileOutputStream(filename)) {
 			wb.write(fileOut);
 		}
 	} catch (IOException e) {
