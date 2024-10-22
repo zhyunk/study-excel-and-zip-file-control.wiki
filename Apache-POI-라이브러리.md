@@ -84,3 +84,28 @@ public void printAllSecret(String filename, String password) {
 
 ## 엑셀 파일 만들기
 https://poi.apache.org/components/spreadsheet/quick-guide.html#CellTypes
+
+```java
+public void create(String filename, boolean isXlsx) {
+	try (Workbook wb = WorkbookFactory.create(isXlsx)) {
+		Sheet sheet = wb.createSheet("new sheet");
+
+		// ..
+
+		// 엑셀 작성
+		Row row = sheet.createRow(0);
+		row.createCell(0).setCellValue("데이터 1");
+		row.createCell(1).setCellValue("데이터 2");
+		row.createCell(2).setCellValue("데이터 3");
+
+		// 파일 생성
+		try  (OutputStream fileOut = new FileOutputStream(newFilename)) {
+			wb.write(fileOut);
+		}
+	} catch (IOException e) {
+		throw new RuntimeException(e);
+	}
+}
+```
+- `WorkbookFactory.create(true)`: xlsx 작성
+- `WorkbookFactory.create(false)`: xls 작성
